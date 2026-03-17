@@ -1,0 +1,907 @@
+.content
+{
+    background: #ffffff;
+    border-radius: 28px;
+    padding: 2rem;
+    min-height: 650px;
+    box-shadow: 0 20px 40px -10px rgba(0,60,120,0.15);
+    border: 1px solid rgba(200,220,240,0.5);
+    margin-right: 1.5rem;               /* 补偿右侧内边距 */
+}
+.module
+{
+    animation: fadeSlide 0.5s ease;      /* 模块切换淡入动画 */
+}
+@keyframes fadeSlide
+{
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+/* ==================== 历史模块 A6 ==================== */
+.history-module
+{
+    display: flex;
+    gap: 2rem;
+    height: 100%;
+}
+.history-left
+{
+    flex: 4;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+.history-left h2
+{
+    font-weight: 350;
+    letter-spacing: 2px;
+    color: #0b2d44;
+    font-size: 2rem;
+    border-left: 5px solid #1e4a6b;
+    padding-left: 1.2rem;
+    font-family: 'Noto Serif SC', serif;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 0.5rem;
+}
+.wisdom-section
+{
+    background: #f9fcff;
+    border-radius: 20px;
+    padding: 1.2rem;
+    border: 1px solid #c8d9eb;
+    box-shadow: inset 0 1px 4px rgba(0,0,0,0.02);
+}
+.wisdom-header
+{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+.wisdom-header h3
+{
+    font-size: 1.4rem;
+    color: #1e4a6b;
+    font-weight: 450;
+}
+.arrow-buttons
+{
+    display: flex;
+    gap: 10px;
+}
+.arrow-btn
+{
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 1px solid #b0c8dd;
+    color: #1e4a6b;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.2s;
+}
+.arrow-btn:hover
+{
+    background: #1e4a6b;
+    color: white;
+    border-color: #1e4a6b;
+}
+.wisdom-content
+{
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 1.2rem;
+    border: 1px solid #d4e3f5;
+}
+.wisdom-title
+{
+    font-size: 1.3rem;
+    font-weight: 500;
+    color: #0b2d44;
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.wisdom-desc
+{
+    color: #1e3b4f;
+    line-height: 1.7;
+}
+.history-right
+{
+    flex: 6;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+/* 时代选择器 - 圆角按钮样式（已修改） */
+.era-selector
+{
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    justify-content: center;
+}
+.era-tab
+{
+    background: transparent;
+    border: 1px solid #b0c8dd;
+    color: #1e4a6b;
+    padding: 0.6rem 2rem;
+    border-radius: 40px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: 0.2s;
+    font-family: inherit;
+}
+.era-tab.active
+{
+    background: #1e4a6b;
+    color: white;
+    border-color: #1e4a6b;
+}
+.era-tab:hover
+{
+    background: #d4e3f5;
+    border-color: #1e4a6b;
+}
+/* 整体图缩小一半并居中（已修改） */
+.overall-image
+{
+    width: 70%;
+    margin: 0 auto;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid #c8d9eb;
+    box-shadow: 0 8px 20px rgba(0,40,80,0.1);
+}
+.overall-image img
+{
+    width: 100%;
+    height: auto;
+    display: block;
+    filter: grayscale(100%) contrast(1.05);
+}
+/* 特征图样式 */
+.feature-image
+{
+    width: 40%;
+    margin: 1rem auto 0;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid #c8d9eb;
+    box-shadow: 0 4px 12px rgba(0,40,80,0.1);
+}
+.feature-image img
+{
+    width: 100%;
+    height: auto;
+    display: block;
+    filter: grayscale(100%) contrast(1.05);
+}
+/* ==================== 房屋模块 A7 ==================== */
+.house-module {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+.courtyard-tabs {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    justify-content: center;
+    animation: fadeSlide 0.4s ease 0.1s both;
+}
+.courtyard-tab {
+    background: transparent;
+    border: 1px solid #b0c8dd;
+    color: #1e4a6b;
+    padding: 0.6rem 2rem;
+    border-radius: 40px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: 0.2s;
+    font-family: inherit;
+}
+.courtyard-tab.active {
+    background: #1e4a6b;
+    color: white;
+    border-color: #1e4a6b;
+}
+.courtyard-tab:hover {
+    background: #d4e3f5;
+    border-color: #1e4a6b;
+}
+.house-layout {
+    display: flex;
+    gap: 1.5rem;
+    flex: 1;
+    min-height: 500px;
+}
+.house-layout .building-list {
+    animation: fadeSlide 0.4s ease 0.2s both;
+}
+.house-layout .viewport-container {
+    animation: fadeSlide 0.4s ease 0.3s both;
+}
+.house-layout .building-detail {
+    animation: fadeSlide 0.4s ease 0.4s both;
+}
+/* 左侧参考图轮播（三张小图） */
+.reference-slideshow {
+    width: 100%;
+    margin-bottom: 15px;
+    text-align: center;
+    position: relative;
+    height: 100px;
+    overflow: hidden;
+    border-radius: 12px;
+}
+.reference-slideshow img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 1px solid #c8d9eb;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+}
+.reference-slideshow img.active {
+    opacity: 1;
+}
+.building-list {
+    width: 200px;
+    background: #f2f8ff;
+    border-radius: 20px;
+    padding: 1.2rem 0.8rem;
+    border: 1px solid #c8d9eb;
+    overflow-y: auto;
+    height: fit-content;
+    max-height: 500px;
+}
+.building-list h3 {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    color: #0b2d44;
+    padding-left: 0.5rem;
+    border-left: 4px solid #1e4a6b;
+    font-family: 'Noto Serif SC', serif;
+    font-weight: 500;
+}
+/* 建筑按钮（从左滑入动画） */
+.building-item {
+    display: block;
+    width: 100%;
+    text-align: left;
+    border: none;
+    padding: 0.8rem 1rem;
+    margin-bottom: 0.5rem;
+    border-radius: 12px;
+    color: #1e3b4f;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: inherit;
+    opacity: 0;
+    transform: translateX(-20px);
+    animation: slideInFromLeft 0.3s ease forwards;
+    background-color: #f2f8ff;
+}
+@keyframes slideInFromLeft {
+    0% { opacity: 0; transform: translateX(-20px); }
+    100% { opacity: 1; transform: translateX(0); }
+}
+.building-item:hover {
+    background-color: #d4e3f5;
+    color: #0b2d44;
+}
+.building-item.active {
+    background-color: #1e4a6b;
+    color: white;
+}
+.viewport-container {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+.viewport
+{
+    width: 100%;
+    height: 400px;
+    position: relative;
+    background: #ffffff;
+    border-radius: 24px;
+    box-shadow: inset 0 2px 6px rgba(0,0,0,0.02), 0 12px 24px -8px rgba(0,70,120,0.2);
+    border: 1px solid #c0d4e8;
+    overflow: hidden;
+}
+#courtyard-img
+{
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: grayscale(100%) contrast(1.02);
+    background: #ffffff;
+    transition: opacity 0.3s ease;
+    opacity: 1;
+}
+#courtyard-img.fade-out
+{
+    opacity: 0;
+}
+.building-detail
+{
+    width: 280px;
+    background: #f2f8ff;
+    border-radius: 20px;
+    padding: 1.5rem;
+    border: 1px solid #c8d9eb;
+    color: #1e3b4f;
+    display: flex;
+    flex-direction: column;
+    max-height: 500px;
+    overflow-y: auto;
+}
+.building-detail h3
+{
+    font-size: 1.4rem;
+    color: #0b2d44;
+    margin-bottom: 1rem;
+    border-bottom: 2px solid #b0c8dd;
+    padding-bottom: 0.5rem;
+    flex-shrink: 0;
+    font-family: 'Noto Serif SC', serif;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.speaker-btn
+{
+    cursor: pointer;
+    font-size: 1.2rem;
+    margin-left: auto;
+    color: #1e4a6b;
+    transition: color 0.2s;
+}
+.speaker-btn:hover
+{
+    color: #ff69b4;
+}
+.detail-text
+{
+    margin-bottom: 1rem;
+    flex: 1 1 auto;
+}
+.detail-text p
+{
+    margin-bottom: 1rem;
+    line-height: 1.7;
+}
+.detail-image
+{
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-top: 0.5rem;
+    display: none;
+    animation: fadeSlide 0.3s ease;
+    flex-shrink: 0;
+}
+.detail-image img
+{
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 12px;
+    opacity: 0.9;
+    box-shadow: 0 4px 12px rgba(0,40,80,0.1);
+}
+.detail-image.show
+{
+    display: block;
+}
+.back-btn
+{
+    display: inline-block;
+    margin-top: 1.5rem;
+    padding: 0.6rem 2rem;
+    background: transparent;
+    color: #1e4a6b;
+    border: 1.5px solid #1e4a6b;
+    border-radius: 40px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.2s;
+    align-self: center;
+    font-family: inherit;
+}
+.back-btn:hover
+{
+    background: #1e4a6b;
+    color: white;
+}
+/* ==================== 礼制与风俗模块 A8 ==================== */
+.custom-module
+{
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+.custom-tabs
+{
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    justify-content: center;
+    animation: fadeSlide 0.4s ease 0.1s both;
+}
+.custom-tab
+{
+    background: #ffffff;
+    border: none;
+    box-shadow: 0 4px 12px rgba(0,60,120,0.08);
+    color: #1e4a6b;
+    padding: 0.8rem 1.8rem;
+    border-radius: 40px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: 0.2s;
+    font-family: inherit;
+    font-weight: 400;
+    letter-spacing: 1px;
+}
+.custom-tab.active
+{
+    background: #1e4a6b;
+    color: white;
+    box-shadow: 0 6px 16px rgba(0,80,150,0.2);
+}
+.custom-tab:hover
+{
+    background: #d4e3f5;
+    color: #0b2d44;
+}
+.custom-content
+{
+    display: flex;
+    gap: 2.5rem;
+    flex: 1;
+    animation: fadeSlide 0.4s ease 0.2s both;
+}
+/* 默认风俗主题（岁时节庆、婚丧嫁娶、风水禁忌） */
+.custom-default .custom-text
+{
+    flex: 1;
+    color: #1e3b4f;
+    padding: 0.5rem 0;
+}
+.custom-default .custom-text h3
+{
+    font-size: 1.8rem;
+    font-weight: 350;
+    color: #0b2d44;
+    margin-bottom: 1.5rem;
+    border-left: 5px solid #1e4a6b;
+    padding-left: 1.2rem;
+    font-family: 'Noto Serif SC', serif;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.custom-default .custom-text p
+{
+    margin-bottom: 1.2rem;
+    line-height: 1.8;
+    font-size: 1.1rem;
+}
+.custom-default .custom-image
+{
+    width: 350px;
+    flex-shrink: 0;
+    position: relative;
+}
+.custom-default .custom-image img
+{
+    width: 100%;
+    height: auto;
+    border-radius: 20px;
+    filter: grayscale(100%) contrast(1.05);
+    opacity: 0.9;
+    box-shadow: 0 8px 24px rgba(0,40,80,0.1);
+}
+/* 尊卑礼制主题（特殊布局） */
+.custom-etiquette
+{
+    display: flex;
+    gap: 2.5rem;
+    width: 100%;
+}
+.etiquette-left
+{
+    width: 350px;
+    flex-shrink: 0;
+    position: relative;
+}
+.etiquette-left img
+{
+    width: 100%;
+    height: auto;
+    border-radius: 20px;
+    filter: grayscale(100%) contrast(1.05);
+    opacity: 0.9;
+    box-shadow: 0 8px 24px rgba(0,40,80,0.1);
+}
+.etiquette-right
+{
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+.etiquette-buttons
+{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.8rem;
+}
+.etiquette-btn
+{
+    background: #f2f8ff;
+    border: 1px solid #c8d9eb;
+    color: #1e4a6b;
+    padding: 0.8rem 0.5rem;
+    border-radius: 12px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.2s;
+    font-family: inherit;
+    text-align: center;
+}
+.etiquette-btn.active
+{
+    background: #1e4a6b;
+    color: white;
+    border-color: #1e4a6b;
+}
+.etiquette-btn:hover
+{
+    background: #d4e3f5;
+    color: #0b2d44;
+}
+.etiquette-text
+{
+    background: #f2f8ff;
+    border-radius: 20px;
+    padding: 1.5rem;
+    border: 1px solid #c8d9eb;
+    color: #1e3b4f;
+    font-size: 1rem;
+    line-height: 1.7;
+    max-height: 300px;
+    overflow-y: auto;
+    position: relative;
+}
+.etiquette-text h3
+{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+    color: #0b2d44;
+}
+/* ==================== 粉色圆点通用样式 A9 ==================== */
+.dot
+{
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: rgba(255, 105, 180, 0.3);
+    border: 2px solid #ff69b4;
+    cursor: pointer;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    transition: transform 0.2s, background 0.2s, border-color 0.2s;
+}
+/* 内层实心圆 */
+.dot::after
+{
+    content: '';
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: #ff69b4;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    transition: background 0.2s;
+}
+.dot:hover
+{
+    transform: translate(-50%, -50%) scale(1.2);
+}
+.dot.active
+{
+    transform: translate(-50%, -50%) scale(1.5);
+    background: rgba(255, 105, 180, 0.5);
+    border-color: #ff1493;
+}
+.dot.active::after
+{
+    background: #ff1493;
+}
+/* 圆点上方的文字标签（悬停显示建筑名） */
+.dot-label
+{
+    position: absolute;
+    top: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0,0,0,0.6);
+    color: white;
+    font-size: 12px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+.dot:hover .dot-label
+{
+    opacity: 1;
+}
+/* ==================== 设置按钮与浮层 A10 ==================== */
+.settings-btn
+{
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    width: 40px;
+    height: 40px;
+    background: #1e4a6b;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    transition: background 0.3s;
+}
+.settings-btn:hover
+{
+    background: #0b2d44;
+}
+.settings-btn svg
+{
+    width: 24px;
+    height: 24px;
+    fill: white;
+}
+.settings-panel
+{
+    position: fixed;
+    top: 70px;
+    left: 20px;
+    width: 300px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    padding: 20px;
+    z-index: 100;
+    display: none;
+    border: 1px solid #c8d9eb;
+}
+.settings-panel.show
+{
+    display: block;
+}
+.settings-panel h4
+{
+    margin-bottom: 15px;
+    color: #1e4a6b;
+    font-weight: 500;
+}
+.settings-item
+{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+.settings-item label
+{
+    font-size: 0.95rem;
+    color: #1e3b4f;
+}
+.settings-item input[type = "range"]
+{
+    width: 150px;
+}
+.settings-item input[type = "checkbox"]
+{
+    width: 20px;
+    height: 20px;
+}
+/* 开关样式 */
+.switch
+{
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 24px;
+}
+.switch input
+{
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+.slider
+{
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: .4s;
+    border-radius: 34px;
+}
+.slider:before
+{
+    position: absolute;
+    content: "";
+    height: 20px;
+    width: 20px;
+    left: 2px;
+    bottom: 2px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+}
+input:checked + .slider
+{
+    background-color: #1e4a6b;
+}
+input:checked + .slider:before
+{
+    transform: translateX(26px);
+}
+.back-to-cover
+{
+    width: 100%;
+    padding: 10px;
+    background: #1e4a6b;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-top: 10px;
+    font-family: inherit;
+}
+.back-to-cover:hover
+{
+    background: #0b2d44;
+}
+/* ==================== 关怀模式（字体放大） A11 ==================== */
+.care-mode .cover-title
+{
+    font-size: 4.8rem;
+}
+.care-mode .cover-subtitle
+{
+    font-size: 1.44rem;
+}
+.care-mode .cover-desc
+{
+    font-size: 1.32rem;
+}
+.care-mode .nav-btn
+{
+    font-size: 1.44rem;
+}
+.care-mode .history-left h2
+{
+    font-size: 2.4rem;
+}
+.care-mode .history-left p
+{
+    font-size: 1.32rem;
+}
+.care-mode .courtyard-tab
+{
+    font-size: 1.32rem;
+}
+.care-mode .building-item
+{
+    font-size: 1.2rem;
+}
+.care-mode .building-list h3
+{
+    font-size: 1.44rem;
+}
+.care-mode .building-detail h3
+{
+    font-size: 1.68rem;
+}
+.care-mode .detail-text p
+{
+    font-size: 1.2rem;
+}
+.care-mode .custom-tab
+{
+    font-size: 1.32rem;
+}
+.care-mode .custom-text h3
+{
+    font-size: 2.16rem;
+}
+.care-mode .custom-text p
+{
+    font-size: 1.32rem;
+}
+.care-mode .etiquette-btn
+{
+    font-size: 1.2rem;
+}
+.care-mode .etiquette-text p
+{
+    font-size: 1.2rem;
+}
+.care-mode .back-btn
+{
+    font-size: 1.2rem;
+}
+.care-mode .cover-members
+{
+    font-size: 1.08rem;
+}
+/* ==================== 响应式与滚动条隐藏 A12 ==================== */
+@media (max-width: 1000px)
+{
+    .house-layout
+    {
+        flex-direction: column;
+    }
+    .building-list, .building-detail, .etiquette-left, .custom-default .custom-image, .history-module
+    {
+        width: 100%;
+        flex-direction: column;
+    }
+    .history-left, .history-right
+    {
+        width: 100%;
+    }
+}
+/* 彻底隐藏浏览器整体滚动条，保留内部滚动 */
+html, body
+{
+    overflow: hidden !important;
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    position: fixed;
+}

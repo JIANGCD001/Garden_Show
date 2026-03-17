@@ -1,0 +1,19 @@
+#main
+{
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 1.5rem 0 2rem 1.5rem;   /* 右侧无内边距，滚动条贴边 */
+    position: relative;
+    z-index: 1;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.8s ease;
+    height: 100vh;
+    overflow-y: auto;                 /* 内部可滚动 */
+    box-sizing: border-box;
+}
+#main.visible
+{
+    opacity: 1;
+    visibility: visible;
+}

@@ -1,0 +1,53 @@
+.nav
+{
+    display: flex;
+    justify-content: center;
+    gap: 2.5rem;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid #c8d9eb;
+    padding-bottom: 1rem;
+    padding-right: 1.5rem;            /* 保持视觉平衡 */
+}
+.nav-btn
+{
+    background: none;
+    border: none;
+    color: #4a6f8a;
+    font-size: 1.2rem;
+    font-weight: 400;
+    letter-spacing: 1px;
+    cursor: pointer;
+    padding: 0.6rem 0;
+    transition: 0.2s;
+    position: relative;
+    font-family: inherit;
+}
+/* 下划线动画 */
+.nav-btn::after
+{
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 0%;
+    height: 2px;
+    background: #1e4a6b;
+    transition: width 0.2s;
+}
+.nav-btn.active
+{
+    color: #1e4a6b;
+    font-weight: 500;
+}
+.nav-btn.active::after
+{
+    width: 100%;
+}
+.nav-btn:hover
+{
+    color: #1e4a6b;
+}
+.nav-btn:hover::after
+{
+    width: 100%;
+}

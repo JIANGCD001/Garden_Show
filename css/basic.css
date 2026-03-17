@@ -1,0 +1,31 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500;600;700&display=swap');
+*
+{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body
+{
+    font-family: 'Noto Serif SC', Georgia, 'Times New Roman', serif;
+    color: #003153;               /* 主文字色：深蓝灰 */
+    line-height: 1.6;
+    position: relative;
+    min-height: 100vh;
+    background: #f0f7ff;           /* 备选背景色 */
+}
+/* 固定半透明背景图（覆盖全屏） */
+body::before
+{
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('../images/bg.jpg') no-repeat center center fixed;
+    background-size: cover;
+    opacity: 0.2;                  /* 透明度20% */
+    z-index: -1;
+    pointer-events: none;
+}
