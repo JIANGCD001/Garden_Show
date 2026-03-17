@@ -1,0 +1,2029 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>四九城里合院春秋</title>
+    <style>
+        /* ==================== 全局基础样式 A1 ==================== */
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500;600;700&display=swap');
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Serif SC', Georgia, 'Times New Roman', serif;
+            color: #003153;               /* 主文字色：深蓝灰 */
+            line-height: 1.6;
+            position: relative;
+            min-height: 100vh;
+            background: #f0f7ff;           /* 备选背景色 */
+        }
+
+        /* 固定半透明背景图（覆盖全屏） */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('images/bg.jpg') no-repeat center center fixed;
+            background-size: cover;
+            opacity: 0.2;                  /* 透明度20% */
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* ==================== 封面 A2 ==================== */
+        .cover {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(145deg, rgba(255,255,255,0.9) 0%, rgba(245,250,255,0.9) 100%), url('images/cover.jpg') no-repeat center center;
+            background-size: cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+            box-shadow: 0 4px 30px rgba(0,40,80,0.1);
+        }
+
+        .cover-content {
+            text-align: center;
+            max-width: 800px;
+            padding: 2rem;
+            position: relative;
+            z-index: 2;
+            animation: coverFadeIn 1.2s ease;   /* 渐入动画 */
+        }
+
+        @keyframes coverFadeIn {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .cover-title {
+            font-size: 4rem;
+            font-weight: 300;
+            letter-spacing: 8px;
+            color: #1e4a6b;
+            margin-bottom: 0.5rem;
+            line-height: 1.2;
+            text-shadow: 0 2px 4px rgba(255,255,255,0.5);
+            font-family: 'Noto Serif SC', serif;
+            font-weight: 500;
+        }
+
+        .cover-subtitle {
+            font-size: 1.2rem;
+            font-weight: 300;
+            letter-spacing: 4px;
+            color: #4a6f8a;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid rgba(200,216,235,0.8);
+            padding-bottom: 1.5rem;
+            display: inline-block;
+            text-shadow: 0 1px 2px rgba(255,255,255,0.5);
+            font-style: italic;
+        }
+
+        .cover-desc {
+            font-size: 1.1rem;
+            color: #1e3b4f;
+            margin-bottom: 3rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.9;
+            text-shadow: 0 1px 2px rgba(255,255,255,0.5);
+            font-weight: 300;
+        }
+
+        .cover-members {
+            position: absolute;
+            bottom: 20px;
+            right: 30px;
+            font-size: 0.9rem;
+            color: #4a6f8a;
+            opacity: 0.7;
+            letter-spacing: 1px;
+            font-style: italic;
+            transition: opacity 0.3s;
+            z-index: 3;
+        }
+
+        .cover-members:hover {
+            opacity: 1;
+        }
+
+        #enter-btn {
+            background: #1e4a6b;
+            color: #ffffff;
+            border: none;
+            padding: 16px 64px;
+            font-size: 1.3rem;
+            font-weight: 400;
+            letter-spacing: 3px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px -5px rgba(0,80,150,0.3);
+            font-family: inherit;
+        }
+
+        #enter-btn:hover {
+            background: #0b2d44;
+            transform: translateY(-3px);
+            box-shadow: 0 18px 30px -5px rgba(0,60,120,0.4);
+        }
+
+        /* ==================== 主界面容器 A3 ==================== */
+        #main {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.5rem 0 2rem 1.5rem;   /* 右侧无内边距，滚动条贴边 */
+            position: relative;
+            z-index: 1;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.8s ease;
+            height: 100vh;
+            overflow-y: auto;                 /* 内部可滚动 */
+            box-sizing: border-box;
+        }
+
+        #main.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* ==================== 导航栏 A4 ==================== */
+        .nav {
+            display: flex;
+            justify-content: center;
+            gap: 2.5rem;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid #c8d9eb;
+            padding-bottom: 1rem;
+            padding-right: 1.5rem;            /* 保持视觉平衡 */
+        }
+
+        .nav-btn {
+            background: none;
+            border: none;
+            color: #4a6f8a;
+            font-size: 1.2rem;
+            font-weight: 400;
+            letter-spacing: 1px;
+            cursor: pointer;
+            padding: 0.6rem 0;
+            transition: 0.2s;
+            position: relative;
+            font-family: inherit;
+        }
+
+        /* 下划线动画 */
+        .nav-btn::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background: #1e4a6b;
+            transition: width 0.2s;
+        }
+
+        .nav-btn.active {
+            color: #1e4a6b;
+            font-weight: 500;
+        }
+
+        .nav-btn.active::after {
+            width: 100%;
+        }
+
+        .nav-btn:hover {
+            color: #1e4a6b;
+        }
+
+        .nav-btn:hover::after {
+            width: 100%;
+        }
+
+        /* ==================== 内容卡片（通用） A5 ==================== */
+        .content {
+            background: #ffffff;
+            border-radius: 28px;
+            padding: 2rem;
+            min-height: 650px;
+            box-shadow: 0 20px 40px -10px rgba(0,60,120,0.15);
+            border: 1px solid rgba(200,220,240,0.5);
+            margin-right: 1.5rem;               /* 补偿右侧内边距 */
+        }
+
+        .module {
+            animation: fadeSlide 0.5s ease;      /* 模块切换淡入动画 */
+        }
+
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+/* ==================== 历史模块 A6 ==================== */
+.history-module {
+    display: flex;
+    gap: 2rem;
+    height: 100%;
+}
+
+.history-left {
+    flex: 4;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.history-left h2 {
+    font-weight: 350;
+    letter-spacing: 2px;
+    color: #0b2d44;
+    font-size: 2rem;
+    border-left: 5px solid #1e4a6b;
+    padding-left: 1.2rem;
+    font-family: 'Noto Serif SC', serif;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 0.5rem;
+}
+
+.wisdom-section {
+    background: #f9fcff;
+    border-radius: 20px;
+    padding: 1.2rem;
+    border: 1px solid #c8d9eb;
+    box-shadow: inset 0 1px 4px rgba(0,0,0,0.02);
+}
+
+.wisdom-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+.wisdom-header h3 {
+    font-size: 1.4rem;
+    color: #1e4a6b;
+    font-weight: 450;
+}
+
+.arrow-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.arrow-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 1px solid #b0c8dd;
+    color: #1e4a6b;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.2s;
+}
+
+.arrow-btn:hover {
+    background: #1e4a6b;
+    color: white;
+    border-color: #1e4a6b;
+}
+
+.wisdom-content {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 1.2rem;
+    border: 1px solid #d4e3f5;
+}
+
+.wisdom-title {
+    font-size: 1.3rem;
+    font-weight: 500;
+    color: #0b2d44;
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.wisdom-desc {
+    color: #1e3b4f;
+    line-height: 1.7;
+}
+
+.history-right {
+    flex: 6;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+/* 时代选择器 - 圆角按钮样式（已修改） */
+.era-selector {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    justify-content: center;
+}
+
+.era-tab {
+    background: transparent;
+    border: 1px solid #b0c8dd;
+    color: #1e4a6b;
+    padding: 0.6rem 2rem;
+    border-radius: 40px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: 0.2s;
+    font-family: inherit;
+}
+
+.era-tab.active {
+    background: #1e4a6b;
+    color: white;
+    border-color: #1e4a6b;
+}
+
+.era-tab:hover {
+    background: #d4e3f5;
+    border-color: #1e4a6b;
+}
+
+/* 整体图缩小一半并居中（已修改） */
+.overall-image {
+    width: 70%;
+    margin: 0 auto;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid #c8d9eb;
+    box-shadow: 0 8px 20px rgba(0,40,80,0.1);
+}
+
+.overall-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    filter: grayscale(100%) contrast(1.05);
+}
+/* 特征图样式 */
+.feature-image {
+    width: 40%;
+    margin: 1rem auto 0;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid #c8d9eb;
+    box-shadow: 0 4px 12px rgba(0,40,80,0.1);
+}
+
+.feature-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    filter: grayscale(100%) contrast(1.05);
+}
+        /* ==================== 房屋模块 A7 ==================== */
+        .house-module {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .courtyard-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            justify-content: center;
+            animation: fadeSlide 0.4s ease 0.1s both;
+        }
+
+        .courtyard-tab {
+            background: transparent;
+            border: 1px solid #b0c8dd;
+            color: #1e4a6b;
+            padding: 0.6rem 2rem;
+            border-radius: 40px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            font-family: inherit;
+        }
+
+        .courtyard-tab.active {
+            background: #1e4a6b;
+            color: white;
+            border-color: #1e4a6b;
+        }
+
+        .courtyard-tab:hover {
+            background: #d4e3f5;
+            border-color: #1e4a6b;
+        }
+
+        .house-layout {
+            display: flex;
+            gap: 1.5rem;
+            flex: 1;
+            min-height: 500px;
+        }
+
+        .house-layout .building-list {
+            animation: fadeSlide 0.4s ease 0.2s both;
+        }
+        .house-layout .viewport-container {
+            animation: fadeSlide 0.4s ease 0.3s both;
+        }
+        .house-layout .building-detail {
+            animation: fadeSlide 0.4s ease 0.4s both;
+        }
+
+        /* 左侧参考图轮播（三张小图） */
+        .reference-slideshow {
+            width: 100%;
+            margin-bottom: 15px;
+            text-align: center;
+            position: relative;
+            height: 100px;
+            overflow: hidden;
+            border-radius: 12px;
+        }
+
+        .reference-slideshow img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 1px solid #c8d9eb;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+        }
+
+        .reference-slideshow img.active {
+            opacity: 1;
+        }
+
+        .building-list {
+            width: 200px;
+            background: #f2f8ff;
+            border-radius: 20px;
+            padding: 1.2rem 0.8rem;
+            border: 1px solid #c8d9eb;
+            overflow-y: auto;
+            height: fit-content;
+            max-height: 500px;
+        }
+
+        .building-list h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: #0b2d44;
+            padding-left: 0.5rem;
+            border-left: 4px solid #1e4a6b;
+            font-family: 'Noto Serif SC', serif;
+            font-weight: 500;
+        }
+
+        /* 建筑按钮（从左滑入动画） */
+        .building-item {
+            display: block;
+            width: 100%;
+            text-align: left;
+            border: none;
+            padding: 0.8rem 1rem;
+            margin-bottom: 0.5rem;
+            border-radius: 12px;
+            color: #1e3b4f;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+            opacity: 0;
+            transform: translateX(-20px);
+            animation: slideInFromLeft 0.3s ease forwards;
+            background-color: #f2f8ff;
+        }
+
+        @keyframes slideInFromLeft {
+            0% { opacity: 0; transform: translateX(-20px); }
+            100% { opacity: 1; transform: translateX(0); }
+        }
+
+        .building-item:hover {
+            background-color: #d4e3f5;
+            color: #0b2d44;
+        }
+
+        .building-item.active {
+            background-color: #1e4a6b;
+            color: white;
+        }
+
+        .viewport-container {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .viewport {
+            width: 100%;
+            height: 400px;
+            position: relative;
+            background: #ffffff;
+            border-radius: 24px;
+            box-shadow: inset 0 2px 6px rgba(0,0,0,0.02), 0 12px 24px -8px rgba(0,70,120,0.2);
+            border: 1px solid #c0d4e8;
+            overflow: hidden;
+        }
+
+        #courtyard-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            filter: grayscale(100%) contrast(1.02);
+            background: #ffffff;
+            transition: opacity 0.3s ease;
+            opacity: 1;
+        }
+
+        #courtyard-img.fade-out {
+            opacity: 0;
+        }
+
+        .building-detail {
+            width: 280px;
+            background: #f2f8ff;
+            border-radius: 20px;
+            padding: 1.5rem;
+            border: 1px solid #c8d9eb;
+            color: #1e3b4f;
+            display: flex;
+            flex-direction: column;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .building-detail h3 {
+            font-size: 1.4rem;
+            color: #0b2d44;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #b0c8dd;
+            padding-bottom: 0.5rem;
+            flex-shrink: 0;
+            font-family: 'Noto Serif SC', serif;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .speaker-btn {
+            cursor: pointer;
+            font-size: 1.2rem;
+            margin-left: auto;
+            color: #1e4a6b;
+            transition: color 0.2s;
+        }
+
+        .speaker-btn:hover {
+            color: #ff69b4;
+        }
+
+        .detail-text {
+            margin-bottom: 1rem;
+            flex: 1 1 auto;
+        }
+
+        .detail-text p {
+            margin-bottom: 1rem;
+            line-height: 1.7;
+        }
+
+        .detail-image {
+            width: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-top: 0.5rem;
+            display: none;
+            animation: fadeSlide 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .detail-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 12px;
+            opacity: 0.9;
+            box-shadow: 0 4px 12px rgba(0,40,80,0.1);
+        }
+
+        .detail-image.show {
+            display: block;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 1.5rem;
+            padding: 0.6rem 2rem;
+            background: transparent;
+            color: #1e4a6b;
+            border: 1.5px solid #1e4a6b;
+            border-radius: 40px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            align-self: center;
+            font-family: inherit;
+        }
+
+        .back-btn:hover {
+            background: #1e4a6b;
+            color: white;
+        }
+
+        /* ==================== 礼制与风俗模块 A8 ==================== */
+        .custom-module {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .custom-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            justify-content: center;
+            animation: fadeSlide 0.4s ease 0.1s both;
+        }
+
+        .custom-tab {
+            background: #ffffff;
+            border: none;
+            box-shadow: 0 4px 12px rgba(0,60,120,0.08);
+            color: #1e4a6b;
+            padding: 0.8rem 1.8rem;
+            border-radius: 40px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            font-family: inherit;
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+
+        .custom-tab.active {
+            background: #1e4a6b;
+            color: white;
+            box-shadow: 0 6px 16px rgba(0,80,150,0.2);
+        }
+
+        .custom-tab:hover {
+            background: #d4e3f5;
+            color: #0b2d44;
+        }
+
+        .custom-content {
+            display: flex;
+            gap: 2.5rem;
+            flex: 1;
+            animation: fadeSlide 0.4s ease 0.2s both;
+        }
+
+        /* 默认风俗主题（岁时节庆、婚丧嫁娶、风水禁忌） */
+        .custom-default .custom-text {
+            flex: 1;
+            color: #1e3b4f;
+            padding: 0.5rem 0;
+        }
+
+        .custom-default .custom-text h3 {
+            font-size: 1.8rem;
+            font-weight: 350;
+            color: #0b2d44;
+            margin-bottom: 1.5rem;
+            border-left: 5px solid #1e4a6b;
+            padding-left: 1.2rem;
+            font-family: 'Noto Serif SC', serif;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .custom-default .custom-text p {
+            margin-bottom: 1.2rem;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        .custom-default .custom-image {
+            width: 350px;
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .custom-default .custom-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 20px;
+            filter: grayscale(100%) contrast(1.05);
+            opacity: 0.9;
+            box-shadow: 0 8px 24px rgba(0,40,80,0.1);
+        }
+
+        /* 尊卑礼制主题（特殊布局） */
+        .custom-etiquette {
+            display: flex;
+            gap: 2.5rem;
+            width: 100%;
+        }
+
+        .etiquette-left {
+            width: 350px;
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .etiquette-left img {
+            width: 100%;
+            height: auto;
+            border-radius: 20px;
+            filter: grayscale(100%) contrast(1.05);
+            opacity: 0.9;
+            box-shadow: 0 8px 24px rgba(0,40,80,0.1);
+        }
+
+        .etiquette-right {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .etiquette-buttons {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.8rem;
+        }
+
+        .etiquette-btn {
+            background: #f2f8ff;
+            border: 1px solid #c8d9eb;
+            color: #1e4a6b;
+            padding: 0.8rem 0.5rem;
+            border-radius: 12px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            font-family: inherit;
+            text-align: center;
+        }
+
+        .etiquette-btn.active {
+            background: #1e4a6b;
+            color: white;
+            border-color: #1e4a6b;
+        }
+
+        .etiquette-btn:hover {
+            background: #d4e3f5;
+            color: #0b2d44;
+        }
+
+        .etiquette-text {
+            background: #f2f8ff;
+            border-radius: 20px;
+            padding: 1.5rem;
+            border: 1px solid #c8d9eb;
+            color: #1e3b4f;
+            font-size: 1rem;
+            line-height: 1.7;
+            max-height: 300px;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .etiquette-text h3 {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+            color: #0b2d44;
+        }
+
+        /* ==================== 粉色圆点通用样式 A9 ==================== */
+        .dot {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: rgba(255, 105, 180, 0.3);
+            border: 2px solid #ff69b4;
+            cursor: pointer;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+            transition: transform 0.2s, background 0.2s, border-color 0.2s;
+        }
+
+        /* 内层实心圆 */
+        .dot::after {
+            content: '';
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #ff69b4;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            transition: background 0.2s;
+        }
+
+        .dot:hover {
+            transform: translate(-50%, -50%) scale(1.2);
+        }
+
+        .dot.active {
+            transform: translate(-50%, -50%) scale(1.5);
+            background: rgba(255, 105, 180, 0.5);
+            border-color: #ff1493;
+        }
+
+        .dot.active::after {
+            background: #ff1493;
+        }
+
+        /* 圆点上方的文字标签（悬停显示建筑名） */
+        .dot-label {
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.6);
+            color: white;
+            font-size: 12px;
+            padding: 2px 6px;
+            border-radius: 4px;
+            white-space: nowrap;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .dot:hover .dot-label {
+            opacity: 1;
+        }
+
+        /* ==================== 设置按钮与浮层 A10 ==================== */
+        .settings-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            width: 40px;
+            height: 40px;
+            background: #1e4a6b;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            transition: background 0.3s;
+        }
+
+        .settings-btn:hover {
+            background: #0b2d44;
+        }
+
+        .settings-btn svg {
+            width: 24px;
+            height: 24px;
+            fill: white;
+        }
+
+        .settings-panel {
+            position: fixed;
+            top: 70px;
+            left: 20px;
+            width: 300px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            padding: 20px;
+            z-index: 100;
+            display: none;
+            border: 1px solid #c8d9eb;
+        }
+
+        .settings-panel.show {
+            display: block;
+        }
+
+        .settings-panel h4 {
+            margin-bottom: 15px;
+            color: #1e4a6b;
+            font-weight: 500;
+        }
+
+        .settings-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .settings-item label {
+            font-size: 0.95rem;
+            color: #1e3b4f;
+        }
+
+        .settings-item input[type="range"] {
+            width: 150px;
+        }
+
+        .settings-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* 开关样式 */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 20px;
+            width: 20px;
+            left: 2px;
+            bottom: 2px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: #1e4a6b;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+
+        .back-to-cover {
+            width: 100%;
+            padding: 10px;
+            background: #1e4a6b;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-top: 10px;
+            font-family: inherit;
+        }
+
+        .back-to-cover:hover {
+            background: #0b2d44;
+        }
+
+        /* ==================== 关怀模式（字体放大） A11 ==================== */
+        .care-mode .cover-title {
+            font-size: 4.8rem;
+        }
+        .care-mode .cover-subtitle {
+            font-size: 1.44rem;
+        }
+        .care-mode .cover-desc {
+            font-size: 1.32rem;
+        }
+        .care-mode .nav-btn {
+            font-size: 1.44rem;
+        }
+        .care-mode .history-left h2 {
+            font-size: 2.4rem;
+        }
+        .care-mode .history-left p {
+            font-size: 1.32rem;
+        }
+        .care-mode .courtyard-tab {
+            font-size: 1.32rem;
+        }
+        .care-mode .building-item {
+            font-size: 1.2rem;
+        }
+        .care-mode .building-list h3 {
+            font-size: 1.44rem;
+        }
+        .care-mode .building-detail h3 {
+            font-size: 1.68rem;
+        }
+        .care-mode .detail-text p {
+            font-size: 1.2rem;
+        }
+        .care-mode .custom-tab {
+            font-size: 1.32rem;
+        }
+        .care-mode .custom-text h3 {
+            font-size: 2.16rem;
+        }
+        .care-mode .custom-text p {
+            font-size: 1.32rem;
+        }
+        .care-mode .etiquette-btn {
+            font-size: 1.2rem;
+        }
+        .care-mode .etiquette-text p {
+            font-size: 1.2rem;
+        }
+        .care-mode .back-btn {
+            font-size: 1.2rem;
+        }
+        .care-mode .cover-members {
+            font-size: 1.08rem;
+        }
+
+        /* ==================== 响应式与滚动条隐藏 A12 ==================== */
+        @media (max-width: 1000px) {
+            .house-layout {
+                flex-direction: column;
+            }
+            .building-list, .building-detail, .etiquette-left, .custom-default .custom-image, .history-module {
+                width: 100%;
+                flex-direction: column;
+            }
+            .history-left, .history-right {
+                width: 100%;
+            }
+        }
+
+        /* 彻底隐藏浏览器整体滚动条，保留内部滚动 */
+        html, body {
+            overflow: hidden !important;
+            width: 100% !important;
+            height: 100% !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            position: fixed;
+        }
+    </style>
+</head>
+
+
+
+
+
+
+<body>
+    <!-- ==================== B1: 封面区域 ==================== -->
+    <!-- 初始可见，覆盖全屏，包含标题、副标题、描述、进入按钮和小组成员 -->
+    <div id="cover" class="cover">
+        <div class="cover-content">
+            <div class="cover-title">四九城里  合院春秋</div>
+            <div class="cover-subtitle">BEIJING SIHEYUAN</div>
+            <div class="cover-desc">中国传统合院式住宅 · 礼制与生活的空间诗学</div>
+            <button id="enter-btn">进 入</button>
+        </div>
+        <div class="cover-members">倪子昊 · 万浩然 · 赵泽棋</div>
+    </div>
+
+    <!-- ==================== B2: 主界面容器 ==================== -->
+    <!-- 初始隐藏，点击“进入”后显示，包含导航和动态内容区域 -->
+    <div id="main">
+        <!-- ==================== B3: 导航栏 ==================== -->
+        <!-- 用于切换历史、房屋、礼制与风俗三个模块，通过 data-module 属性标识 -->
+        <nav class="nav">
+            <button class="nav-btn active" data-module="history">历史</button>
+            <button class="nav-btn" data-module="house">房屋</button>
+            <button class="nav-btn" data-module="custom">礼制与风俗</button>
+        </nav>
+
+        <!-- ==================== B4: 动态内容容器 ==================== -->
+        <!-- 各模块的HTML将通过JavaScript动态注入此元素，初始为空白 -->
+        <div id="content" class="content"></div>
+    </div>
+
+    <!-- ==================== B5: 设置按钮（齿轮图标） ==================== -->
+    <!-- 固定在左上角，点击后切换显示设置面板 -->
+    <div class="settings-btn" id="settingsBtn">
+        <svg viewBox="0 0 24 24">
+            <path d="M12,15.5A3.5,3.5 0 0,1 8.5,12A3.5,3.5 0 0,1 12,8.5A3.5,3.5 0 0,1 15.5,12A3.5,3.5 0 0,1 12,15.5M19.43,12.97C19.47,12.65 19.5,12.33 19.5,12C19.5,11.67 19.47,11.34 19.43,11L21.54,9.37C21.73,9.22 21.78,8.95 21.66,8.73L19.66,5.27C19.54,5.05 19.27,4.96 19.05,5.05L16.56,6.05C16.04,5.66 15.5,5.32 14.87,5.07L14.5,2.42C14.46,2.18 14.25,2 14,2H10C9.75,2 9.54,2.18 9.5,2.42L9.13,5.07C8.5,5.32 7.96,5.66 7.44,6.05L4.95,5.05C4.73,4.96 4.46,5.05 4.34,5.27L2.34,8.73C2.22,8.95 2.27,9.22 2.46,9.37L4.57,11C4.53,11.34 4.5,11.67 4.5,12C4.5,12.33 4.53,12.65 4.57,12.97L2.46,14.63C2.27,14.78 2.22,15.05 2.34,15.27L4.34,18.73C4.46,18.95 4.73,19.04 4.95,18.95L7.44,17.95C7.96,18.34 8.5,18.68 9.13,18.93L9.5,21.58C9.54,21.82 9.75,22 10,22H14C14.25,22 14.46,21.82 14.5,21.58L14.87,18.93C15.5,18.68 16.04,18.34 16.56,17.95L19.05,18.95C19.27,19.04 19.54,18.95 19.66,18.73L21.66,15.27C21.78,15.05 21.73,14.78 21.54,14.63L19.43,12.97Z"/>
+        </svg>
+    </div>
+
+    <!-- ==================== B6: 设置面板 ==================== -->
+    <!-- 包含关怀模式开关、语音音量滑块、回到开头按钮，默认隐藏 -->
+    <div class="settings-panel" id="settingsPanel">
+        <h4>设置</h4>
+        <div class="settings-item">
+            <label>关怀模式</label>
+            <label class="switch">
+                <input type="checkbox" id="careModeSwitch">
+                <span class="slider"></span>
+            </label>
+        </div>
+        <div class="settings-item">
+            <label>语音音量</label>
+            <input type="range" id="voiceVolume" min="0" max="100" value="50">
+        </div>
+        <button class="back-to-cover" id="backToCoverBtn">回到开头</button>
+    </div>
+
+    <!-- ==================== B7: JavaScript 脚本 ==================== -->
+
+
+
+
+
+
+<script>
+    // ==================== C1: 全局变量 ====================
+    let voiceVolume = 50;                // 语音音量，默认50%
+    let currentSpeakingText = null;      // 当前正在朗读的文字内容（用于同段文字停止）
+
+    // ==================== C2: 语音合成函数 ====================
+    // 功能：朗读指定文字；若再次点击同一段文字则停止
+    function speakText(text) {
+        if (!window.speechSynthesis) {
+            alert('您的浏览器不支持语音合成');
+            return;
+        }
+        // 如果当前正在朗读的文字与点击的文字相同，则停止
+        if (currentSpeakingText === text) {
+            window.speechSynthesis.cancel();
+            currentSpeakingText = null;
+            return;
+        }
+        // 否则停止当前并朗读新文字
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'zh-CN';
+        utterance.rate = 1;
+        utterance.pitch = 1;
+        utterance.volume = voiceVolume / 100;
+        currentSpeakingText = text;
+        utterance.onend = () => { currentSpeakingText = null; };
+        utterance.onerror = () => { currentSpeakingText = null; };
+        window.speechSynthesis.speak(utterance);
+    }
+
+    // ==================== C3: 模块切换核心 ====================
+    const contentDiv = document.getElementById('content');
+    const navBtns = document.querySelectorAll('.nav-btn');
+    const cover = document.getElementById('cover');
+    const main = document.getElementById('main');
+    let currentModule = 'history';        // 当前显示的模块
+
+    // 点击“进入”按钮，隐藏封面，显示主界面，默认加载历史模块
+    document.getElementById('enter-btn').addEventListener('click', () => {
+        cover.style.display = 'none';
+        main.classList.add('visible');
+        loadModule('history');
+    });
+
+    // 导航按钮点击事件
+    navBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            navBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            loadModule(btn.dataset.module);
+        });
+    });
+
+    // 加载指定模块（调用对应的渲染函数）
+    function loadModule(module) {
+        currentModule = module;
+        if (module === 'history') showHistory();
+        else if (module === 'house') showHouse();
+        else if (module === 'custom') showCustom();
+    }
+
+    // ==================== C4: 历史模块数据 ====================
+    // 建筑智慧四个知识点
+    const wisdomItems = [
+        { title: '采光', desc: '四合院通过院落尺度与建筑朝向的精准控制，确保冬季阳光能深入正房室内，而夏季屋檐又能遮挡烈日。正房坐北朝南，窗棂多用支摘窗，可根据季节调节开启角度，兼顾采光与保温。' },
+        { title: '通风', desc: '南北贯通的庭院形成风道，夏季主导风穿过垂花门、内院，带走热气；同时，内院与窄巷（如抄手游廊）形成热压差，促进空气对流，使院落内凉爽宜人。' },
+        { title: '排水', desc: '院内地面略向内倾斜，雨水汇集至排水口，经地下暗沟排至街巷或渗入土中。这种“四水归堂”的做法不仅实用，更寓意财气不外流。' },
+        { title: '御寒', desc: '正房多设火炕，灶口烧火加热烟道，炕面均匀散热；墙体厚重（常用“三七墙”），屋顶设吊顶，共同形成保温层，使冬季室内温暖如春。' }
+    ];
+
+   // ==================== C4: 历史模块数据 ====================
+const eras = [
+    { 
+        name: '元', 
+        fullName: '元代', 
+        overallImg: 'images/history/yuan_overall.jpg',
+        featureImg: 'images/history/yuan_feature.jpg',
+        detailText: '元代四合院承袭宋金，院落布局更规整，正房与厢房关系明确，砖雕简洁有力。' 
+    },
+    { 
+        name: '明', 
+        fullName: '明代', 
+        overallImg: 'images/history/ming_overall.jpg',
+        featureImg: 'images/history/ming_feature.jpg',
+        detailText: '明代四合院规制成熟，垂花门、游廊成为标配，建筑尺度扩大，装饰趋向华丽。' 
+    },
+    { 
+        name: '清', 
+        fullName: '清代', 
+        overallImg: 'images/history/qing_overall.jpg',
+        featureImg: 'images/history/qing_feature.jpg',
+        detailText: '清代四合院达到鼎盛，雕梁画栋，砖雕、木雕精美，居住伦理与建筑形制高度统一。' 
+    }
+];
+// ==================== C5: 历史模块渲染函数 ====================
+function showHistory() {
+    contentDiv.innerHTML = `
+        <div class="module history-module" id="historyModule">
+            <div class="history-left">
+                <h2>四合院历史 <span class="speaker-btn" onclick="speakText('四合院起源于元代，盛于明清，是北京传统民居的典范。其格局为一个院子四面建有房屋，将庭院合围在中间，故名四合院。从外观看，它封闭而内敛；走进其中，则自成天地，体现了中国传统文化的含蓄与秩序。')">🔊</span></h2>
+                <div class="wisdom-section">
+                    <div class="wisdom-header">
+                        <h3>建筑智慧</h3>
+                        <div class="arrow-buttons">
+                            <div class="arrow-btn" id="prevWisdom">←</div>
+                            <div class="arrow-btn" id="nextWisdom">→</div>
+                        </div>
+                    </div>
+                    <div class="wisdom-content" id="wisdomContent">
+                        <div class="wisdom-title">${wisdomItems[0].title} <span class="speaker-btn" onclick="speakText('${wisdomItems[0].desc.replace(/'/g, "\\'")}')">🔊</span></div>
+                        <div class="wisdom-desc">${wisdomItems[0].desc}</div>
+                    </div>
+                </div>
+            </div>
+            <div class="history-right">
+                <div class="era-selector">
+                    <button class="era-tab active" data-era="0">元</button>
+                    <button class="era-tab" data-era="1">明</button>
+                    <button class="era-tab" data-era="2">清</button>
+                </div>
+                <div class="overall-image" id="overallImage">
+                    <img id="overallImg" src="${eras[0].overallImg}" alt="元代整体图">
+                </div>
+                <div class="feature-image" id="featureImage">
+                    <img id="featureImg" src="${eras[0].featureImg}" alt="元代特征图">
+                </div>
+            </div>
+        </div>
+    `;
+
+    const overallImg = document.getElementById('overallImg');
+    const featureImg = document.getElementById('featureImg');
+
+    function setImageError(imgElement, placeholderText, width = 400, height = 250) {
+        imgElement.onerror = function() {
+            this.src = `https://via.placeholder.com/${width}x${height}?text=` + encodeURIComponent(placeholderText);
+            this.onerror = null;
+        };
+    }
+
+    setImageError(overallImg, eras[0].fullName + '整体图', 400, 250);
+    setImageError(featureImg, eras[0].fullName + '特征图', 400, 250);
+
+    // 建筑智慧切换（保持不变）
+    let wisdomIndex = 0;
+    const wisdomContent = document.getElementById('wisdomContent');
+    const updateWisdom = () => {
+        const item = wisdomItems[wisdomIndex];
+        wisdomContent.innerHTML = `
+            <div class="wisdom-title">${item.title} <span class="speaker-btn" onclick="speakText('${item.desc.replace(/'/g, "\\'")}')">🔊</span></div>
+            <div class="wisdom-desc">${item.desc}</div>
+        `;
+    };
+    document.getElementById('prevWisdom').addEventListener('click', () => {
+        wisdomIndex = (wisdomIndex - 1 + wisdomItems.length) % wisdomItems.length;
+        updateWisdom();
+    });
+    document.getElementById('nextWisdom').addEventListener('click', () => {
+        wisdomIndex = (wisdomIndex + 1) % wisdomItems.length;
+        updateWisdom();
+    });
+
+    // 时代切换（更新整体图和特征图）
+    const eraTabs = document.querySelectorAll('.era-tab');
+    let eraIndex = 0;
+
+    const updateEra = (index) => {
+        eraIndex = index;
+        eraTabs.forEach((tab, i) => {
+            if (i === index) tab.classList.add('active');
+            else tab.classList.remove('active');
+        });
+        const era = eras[index];
+        overallImg.src = era.overallImg;
+        featureImg.src = era.featureImg;
+        overallImg.alt = era.fullName + '整体图';
+        featureImg.alt = era.fullName + '特征图';
+        setImageError(overallImg, era.fullName + '整体图', 400, 250);
+        setImageError(featureImg, era.fullName + '特征图', 400, 250);
+    };
+
+    eraTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+            const index = parseInt(tab.dataset.era);
+            updateEra(index);
+        });
+    });
+}
+    // ==================== C6: 礼制与风俗模块数据 ====================
+    const customTopics = [
+        {
+            title: '岁时节庆习俗',
+            content: `春节时，院内张灯结彩，大门贴门神、春联，影壁前设香案祈福。腊月二十三，在东厢房（常兼厨房）祭灶王爷，祈求来年安康。中秋之夜，家人在院中摆上月饼、瓜果，赏月团圆。`,
+            image: 'festival.jpg'
+        },
+        {
+            title: '婚丧嫁娶礼仪',
+            content: `婚礼日程一般包括迎亲、接亲、拜天地、告乐器、拜堂、敬茶、酒宴、散席等环节。老北京中式婚礼的核心元素包括花轿、服饰和特定仪式。花轿是传统婚礼的重要组成部分，分四人抬与八人抬两种，亦有龙轿、凤轿之分；除轿夫外，仪仗通常还包括笙锣、伞、扇等，轿队规模少则十余人，多则数十人。传统婚嫁使用“花轿”，新郎服饰多为“对联袍”，配有腰带、脚底系带、领巾、鞋袜；女方则穿“流苏裙”，配少妇扇、双面绣鞋袜等。新人也可能穿着凤冠霞帔或长袍马褂，新娘蒙红盖头，新郎手持大红绸。婚礼时，迎亲队伍从东南角大门进入，新娘需跨过火盆，在正房堂屋拜堂成亲。\n\n老北京人办传统葬礼讲究比较多，一场传统葬礼少不了送终、入殓、倒头、报庙、接三、报丧、守灵等葬俗。丧礼在正房设灵堂，院内搭棚，亲友吊唁。 入殓分大殓和小殓，小殓就是给老人穿寿衣，大殓就是穿寿衣后遗体入棺。 倒头就是把快要咽气的老人倒腾到临时准备好的木板上，不让老人死在家里的床上。`,
+            image: 'wedding.jpg'
+        },
+        {
+            title: '风水与禁忌',
+            content: `大门开在东南（巽位），取“紫气东来”之意，影壁可遮挡煞气。院中不种桑树（谐音“丧”）、梨树（谐音“离”），多种海棠、石榴，寓意多子多福。日常中，不能踩门槛，不能坐堂屋正位，以表敬畏。`,
+            image: 'fengshui.jpg'
+        },
+        {
+            title: '尊卑有序的居住伦理',
+            content: `正房堂屋主位（长辈居住 + 受礼）：坐北朝南、居中轴线、最高最宽，堂屋北墙供祖先牌位，八仙桌 + 太师椅，长辈居上首；晚辈进门垂手站立、叩拜问安。东西厢房分序（长子居东、次子居西）：东厢房采光更佳，为左尊，归长子夫妇；西厢房次之，归次子或其他晚辈；厢房高度、开间均小于正房，不可僭越。垂花门（内外宅分界，男女有别）：二门为界，外院（倒座房）是男性待客、书房；内院（正房 + 厢房）是女眷、家眷私密区，“大门不出，二门不迈” 的具象。倒座房与后罩房（仆役 / 客房，地位最低）：南边倒座房多为门房、客房、书房；后罩房或角落耳房为佣人住处，远离中轴线，采光差，体现主仆之分。`,
+            image: 'etiquette.jpg'
+        }
+    ];
+
+    // 尊卑礼制主题中六个建筑的详细介绍
+    const etiquetteDetails = {
+        '正房': '正房堂屋主位：坐北朝南、居中轴线、最高最宽，堂屋北墙供祖先牌位，八仙桌 + 太师椅，长辈居上首；晚辈进门垂手站立、叩拜问安。',
+        '东厢房': '东厢房采光更佳，为左尊，归长子夫妇；厢房高度、开间均小于正房，不可僭越。',
+        '西厢房': '西厢房次之，归次子或其他晚辈；厢房高度、开间均小于正房，不可僭越。',
+        '垂花门': '垂花门是内外宅分界，男女有别：二门为界，外院（倒座房）是男性待客、书房；内院（正房 + 厢房）是女眷、家眷私密区，“大门不出，二门不迈”的具象。',
+        '倒座房': '倒座房位于南边，多为门房、客房、书房，地位较低，供仆役或客房使用。',
+        '后罩房': '后罩房或角落耳房为佣人住处，远离中轴线，采光差，体现主仆之分。'
+    };
+    const etiquetteBuildings = ['正房', '东厢房', '西厢房', '垂花门', '倒座房', '后罩房'];
+
+    // 风俗模块圆点坐标（固定在图片上的位置）
+    const customDotPositions = {
+        '正房': [590, 315], '东厢房': [955, 578], '西厢房': [230, 578], '垂花门': [590, 867], '倒座房': [457, 1145], '后罩房': [590, 95]
+    };
+
+    // ==================== C7: 礼制与风俗模块渲染函数 ====================
+    function showCustom() {
+        const firstTopic = customTopics[0];
+        contentDiv.innerHTML = `
+            <div class="module custom-module">
+                <div class="custom-tabs">
+                    ${customTopics.map((topic, index) => `<button class="custom-tab ${index === 0 ? 'active' : ''}" data-topic-index="${index}">${topic.title}</button>`).join('')}
+                </div>
+                <div id="customContent" class="custom-content custom-default">
+                    <div class="custom-text">
+                        <h3>${firstTopic.title} <span class="speaker-btn" onclick="speakText('${firstTopic.content.replace(/'/g, "\\'")}')">🔊</span></h3>
+                        <p>${firstTopic.content.replace(/\n/g, '<br>')}</p>
+                    </div>
+                    <div class="custom-image" id="customImageContainer">
+                        <img id="customImage" src="images/custom/${firstTopic.image}" alt="${firstTopic.title}" onerror="this.src='https://via.placeholder.com/400x300?text=${encodeURIComponent(firstTopic.title)}'">
+                    </div>
+                </div>
+            </div>
+        `;
+
+        const tabs = document.querySelectorAll('.custom-tab');
+        const customContent = document.getElementById('customContent');
+
+        // 切换礼制与风俗主题（前三个为默认图文，第四个为特殊布局）
+        function switchTopic(index) {
+            const topic = customTopics[index];
+            if (index === 3) {  // 第四个主题：尊卑礼制
+                customContent.className = 'custom-content custom-etiquette';
+                customContent.innerHTML = `
+                    <div class="etiquette-left" id="etiquetteLeft">
+                        <img id="etiquetteImage" src="images/custom/${topic.image}" alt="${topic.title}" onerror="this.src='https://via.placeholder.com/400x300?text=${encodeURIComponent(topic.title)}'">
+                    </div>
+                    <div class="etiquette-right">
+                        <div class="etiquette-buttons" id="etiquetteButtons">
+                            ${etiquetteBuildings.map(name => `<button class="etiquette-btn" data-building="${name}">${name}</button>`).join('')}
+                        </div>
+                        <div class="etiquette-text" id="etiquetteText">
+                            <h3>正房 <span class="speaker-btn" onclick="speakText('${etiquetteDetails['正房'].replace(/'/g, "\\'")}')">🔊</span></h3>
+                            <p>${etiquetteDetails['正房']}</p>
+                        </div>
+                    </div>
+                `;
+                // 默认激活第一个建筑按钮（正房）
+                document.querySelectorAll('.etiquette-btn')[0].classList.add('active');
+                const img = document.getElementById('etiquetteImage');
+                // 等待图片加载后添加圆点
+                if (img.complete) {
+                    addEtiquetteDots();
+                } else {
+                    img.onload = addEtiquetteDots;
+                }
+            } else {
+                // 前三个主题：常规左右图文
+                customContent.className = 'custom-content custom-default';
+                customContent.innerHTML = `
+                    <div class="custom-text">
+                        <h3>${topic.title} <span class="speaker-btn" onclick="speakText('${topic.content.replace(/'/g, "\\'")}')">🔊</span></h3>
+                        <p>${topic.content.replace(/\n/g, '<br>')}</p>
+                    </div>
+                    <div class="custom-image" id="customImageContainer">
+                        <img id="customImage" src="images/custom/${topic.image}" alt="${topic.title}" onerror="this.src='https://via.placeholder.com/400x300?text=${encodeURIComponent(topic.title)}'">
+                    </div>
+                `;
+            }
+            // 更新选项卡激活状态
+            tabs.forEach((tab, i) => {
+                if (i === index) tab.classList.add('active');
+                else tab.classList.remove('active');
+            });
+        }
+
+        // ----- C7-1: 尊卑礼制主题添加粉色圆点并绑定事件 -----
+        function addEtiquetteDots() {
+            const leftDiv = document.getElementById('etiquetteLeft');
+            const img = document.getElementById('etiquetteImage');
+            if (!img) return;
+            // 移除之前可能存在的圆点
+            document.querySelectorAll('.etiquette-dot').forEach(d => d.remove());
+
+            etiquetteBuildings.forEach(name => {
+                const dot = document.createElement('div');
+                dot.className = 'dot etiquette-dot';
+                dot.dataset.buildingName = name;
+                // 添加悬停标签
+                const label = document.createElement('span');
+                label.className = 'dot-label';
+                label.textContent = name;
+                dot.appendChild(label);
+
+                const pos = customDotPositions[name];
+                if (pos) {
+                    const rect = img.getBoundingClientRect();
+                    const viewportPos = originalToViewport(pos[0], pos[1], rect.width, rect.height, img.naturalWidth, img.naturalHeight);
+                    dot.style.left = viewportPos.x + 'px';
+                    dot.style.top = viewportPos.y + 'px';
+                } else {
+                    dot.style.left = '50%';
+                    dot.style.top = '50%';
+                }
+
+                // 点击圆点模拟点击对应的建筑按钮
+                dot.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const targetBtn = Array.from(document.querySelectorAll('.etiquette-btn')).find(btn => btn.dataset.building === name);
+                    if (targetBtn) targetBtn.click();
+                });
+
+                leftDiv.appendChild(dot);
+            });
+
+            // 绑定建筑按钮点击事件：更新右侧文字、激活按钮、激活对应圆点
+            document.querySelectorAll('.etiquette-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const building = btn.dataset.building;
+                    document.querySelectorAll('.etiquette-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    const text = etiquetteDetails[building];
+                    document.getElementById('etiquetteText').innerHTML = `
+                        <h3>${building} <span class="speaker-btn" onclick="speakText('${text.replace(/'/g, "\\'")}')">🔊</span></h3>
+                        <p>${text}</p>
+                    `;
+                    // 激活对应圆点
+                    document.querySelectorAll('.etiquette-dot').forEach(dot => dot.classList.remove('active'));
+                    const activeDot = Array.from(document.querySelectorAll('.etiquette-dot')).find(dot => dot.dataset.buildingName === building);
+                    if (activeDot) activeDot.classList.add('active');
+                });
+            });
+
+            // 初始激活正房圆点（默认按钮激活）
+            const activeBtn = document.querySelector('.etiquette-btn.active');
+            if (activeBtn) {
+                const activeBuilding = activeBtn.dataset.building;
+                const activeDot = Array.from(document.querySelectorAll('.etiquette-dot')).find(dot => dot.dataset.buildingName === activeBuilding);
+                if (activeDot) activeDot.classList.add('active');
+            }
+        }
+
+        // 为顶部选项卡绑定点击事件
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const index = parseInt(tab.dataset.topicIndex);
+                switchTopic(index);
+            });
+        });
+    }
+
+    // ==================== C8: 房屋模块数据 ====================
+    const courtyardImgSrc = 'images/courtyard.jpg';               // 整体图
+    const firstNewSrc = 'images/first_new.jpg';                   // 一进主图（新图）
+    const secondNewSrc = 'images/second_new.jpg';                 // 二进主图
+    const thirdNewSrc = 'images/third_new.jpg';                   // 三进主图
+    const firstRefSrc = 'images/first_courtyard.jpg';             // 左侧参考小图（一进）
+    const secondRefSrc = 'images/second_courtyard.jpg';           // 左侧参考小图（二进）
+    const thirdRefSrc = 'images/third_courtyard.jpg';             // 左侧参考小图（三进）
+
+    // 各进建筑坐标（根据您提供的数据）
+    const newHouseDotPositions = {
+        first: {
+            '大门': [799, 713],
+            '倒座房': [430, 548],
+            '正房': [1248, 236],
+            '东厢房': [1335, 539],
+            '西厢房': [657, 277]
+        },
+        second: {
+            '大门': [1627, 770],
+            '倒座房': [1092, 1008],
+            '东厢房': [1186, 394],
+            '垂花门': [1034, 694],
+            '西厢房': [427, 625],
+            '正房': [648, 267],
+            '耳房': [265, 325],
+            '游廊': [644, 893]
+        },
+        third: {
+            '大门': [632, 1034],
+            '倒座房': [379, 797],
+            '垂花门': [777, 664],
+            '东厢房': [1296, 696],
+            '西厢房': [773, 374],
+            '正房': [1228, 366],
+            '耳房': [1550, 487],
+            '游廊': [1027, 817],
+            '后罩房': [1453, 225]
+        }
+    };
+
+    // 建筑数据（包含名称、所属进、图片文件名、详细介绍）
+    const buildings = [
+        // 一进
+        { name: '大门', courtyard: 'first', image: 'damen.jpg',
+          desc: `大门位于四合院东南角，是宅院的出入口，也是主人社会地位的象征。常见形式有广亮大门、金柱大门、如意门等，门扉多为朱红色，配以铜制门钹。门外通常设有上马石、拴马桩，门内则设影壁，既遮挡视线又美化空间。` },
+        { name: '倒座房', courtyard: 'first', image: 'daozuofang.jpg',
+          desc: `倒座房位于四合院最南端，因其门窗向北、与坐北朝南的正房相反而得名。它临街而建，通常只开小窗或不开窗，采光较差。功能上用作客房、男仆住所或书房，其东端常为私塾，西端为厕所或杂物间。鲁迅先生在北京的故居中，便将书房设于倒座房内。` },
+        { name: '正房', courtyard: 'first', image: 'zhengfang.jpg',
+          desc: `正房坐北朝南，是院落中等级最高、地位最显赫的核心建筑。通常为三间或五间，建在最高台基上，带前廊，屋顶高出厢房。中间为堂屋，用于家庭起居、接待贵宾和供奉牌位；两侧卧室供长辈居住。其向阳方位保证了最佳采光保暖，屋内常设火炕，是老北京人舒适生活的体现。` },
+        { name: '东厢房', courtyard: 'first', image: 'dongxiangfang.jpg',
+          desc: `东厢房坐东朝西，是家中嫡长子的居所。因东方属木，象征生机，且早晨迎“紫气东来”，故地位尊贵，仅次于正房。它冬暖夏凉，采光温和，居住体验极佳。习俗上，厨房也多设于东侧，因此东厢房常兼作厨房或餐厅，腊月二十三在此祭灶。` },
+        { name: '西厢房', courtyard: 'first', image: 'xixiangfang.jpg',
+          desc: `西厢房坐西朝东，通常由次子居住。其建筑形制与东厢房对称，但舒适度稍逊：上午阴冷，下午西晒严重，故老北京俗语称“有钱不住东南房”。不过下午的强光适合劳作，常被改造为工作室、茶室，或用作私塾、杂物间。` },
+        // 二进
+        { name: '垂花门', courtyard: 'second', image: 'chuihuamen.jpg',
+          desc: `垂花门是建造在内外院之间的“二门”，也是“大门不出，二门不迈”中那道极具标志性的门。它位于中轴线上，檐柱悬垂雕成莲瓣，故称垂花门。门内常设屏门遮挡视线，日常通行多走两侧。其梁枋布满精美彩绘与木雕，兼具空间过渡功能与极高审美意趣。` },
+        { name: '耳房', courtyard: 'second', image: 'erfang.jpg',
+          desc: `耳房是正房两侧的小屋，体量小巧，谦逊地陪侍在侧。东耳房常为厨房或餐厅，腊月二十三祭灶；若作书房，则晨光洒入，充满朝气。西耳房则多用作女眷（如未出阁女儿或偏房）的住所，或私密库房、书斋，西晒时光线柔和，适合静读。` },
+        { name: '游廊', courtyard: 'second', image: 'youlang.jpg',
+          desc: `游廊（通常指抄手游廊）是连接内院正房、厢房与垂花门的环形走廊。因平面形似双手抄袖而得名。它构成内宅可避雨雪的交通系统，供人休憩赏景，连接室内外，丰富了院落的空间层次与意趣。` },
+        // 三进
+        { name: '后罩房', courtyard: 'third', image: 'houzhaofang.jpg',
+          desc: `后罩房位于院落最深处，是建筑序列的结尾。它坐北朝南，与倒座房呼应，但等级低于正房和厢房。因其环境隐秘幽静，主要作为女眷（尤其未出阁女儿）的居所，也安排女仆居住，或兼作库房、厨房等服务性空间。` }
+    ];
+
+    // 按进索引建筑（用于快速获取某进包含的所有建筑）
+    const buildingsByCourtyard = {
+        first: buildings.filter(b => b.courtyard === 'first'),
+        second: buildings.filter(b => b.courtyard === 'first' || b.courtyard === 'second'),
+        third: buildings.filter(b => true)   // 所有建筑
+    };
+
+    const regions = {
+        first: { name: '一进', desc: '一进建筑：大门、倒座房、正房、东厢房、西厢房' },
+        second: { name: '二进', desc: '二进包含一进和二进所有建筑' },
+        third: { name: '三进', desc: '三进包含所有建筑' }
+    };
+    const overviewBuilding = {
+        name: '四合院整体介绍',
+        courtyard: 'overview',
+        image: '',
+        desc: `四合院是北京传统民居的典型代表，由东、西、南、北四面房屋围合而成，形成一个“口”字形庭院，故名四合院。其布局讲究对称，体现中国传统的宗法礼制和空间秩序。本页面为您展示三进四合院的典型布局：一进为前院，包括大门、倒座房、正房、东厢房、西厢房；二进为主院，包括一进建筑以及垂花门、耳房、游廊；三进为后院，包含所有建筑并增设后罩房。通过点击左侧建筑按钮，您可以详细了解每一座建筑的用途与文化内涵。`
+    };
+
+    let currentCourtyard = 'first';
+    let currentBuilding = null;
+
+    // ==================== C9: 坐标转换工具函数 ====================
+    // 将原始图片坐标（基于图片原始像素）转换为视口坐标（相对于当前显示的图片）
+    function originalToViewport(originalX, originalY, viewportWidth, viewportHeight, imgWidth, imgHeight) {
+        const scale = Math.min(viewportWidth / imgWidth, viewportHeight / imgHeight);
+        const displayWidth = imgWidth * scale;
+        const displayHeight = imgHeight * scale;
+        const offsetX = (viewportWidth - displayWidth) / 2;
+        const offsetY = (viewportHeight - displayHeight) / 2;
+        return { x: originalX * scale + offsetX, y: originalY * scale + offsetY };
+    }
+
+    // ==================== C10: 房屋模块辅助函数 ====================
+    // 更新右侧建筑介绍，同时激活对应的圆点
+    function displayBuilding(building) {
+        currentBuilding = building;
+        const detailTitle = document.getElementById('detailTitle');
+        const detailText = document.getElementById('detailText');
+        const detailImage = document.getElementById('detailImage');
+        const backBtn = document.getElementById('backBtn');
+        detailTitle.innerHTML = `${building.name} <span class="speaker-btn" onclick="speakText('${building.desc.replace(/'/g, "\\'")}')">🔊</span>`;
+        detailText.innerHTML = `<p>${building.desc.replace(/\n/g, '<br>')}</p>`;
+        if (building.image) {
+            detailImage.innerHTML = `<img src="images/buildings/${building.image}" alt="${building.name}" onerror="this.onerror=null; this.src='https://via.placeholder.com/240x160?text=暂无图片';">`;
+            detailImage.classList.add('show');
+        } else {
+            detailImage.innerHTML = '';
+            detailImage.classList.remove('show');
+        }
+        if (building.name === '四合院整体介绍') {
+            backBtn.style.display = 'none';
+        } else {
+            backBtn.style.display = 'inline-block';
+        }
+
+        // 激活对应圆点
+        document.querySelectorAll('.dot').forEach(dot => dot.classList.remove('active'));
+        const activeDot = Array.from(document.querySelectorAll('.dot')).find(dot => dot.dataset.buildingName === building.name);
+        if (activeDot) activeDot.classList.add('active');
+    }
+
+    // 平滑切换图片（带淡出效果）
+    function changeImageSmooth(imgElement, newSrc, callback) {
+        if (imgElement.src.endsWith(newSrc)) {
+            if (callback) callback();
+            return;
+        }
+        imgElement.classList.add('fade-out');
+        const oldLoad = imgElement.onload;
+        imgElement.onload = () => {
+            imgElement.classList.remove('fade-out');
+            if (callback) callback();
+        };
+        imgElement.src = newSrc;
+    }
+
+    // ==================== C11: 房屋模块主渲染函数 ====================
+    let slideshowTimer = null;
+    let slideshowIndex = 0;
+    const refImages = ['images/first_courtyard.jpg', 'images/second_courtyard.jpg', 'images/third_courtyard.jpg'];
+
+    // 启动左侧参考图轮播（每8秒切换）
+    function startSlideshow() {
+        if (slideshowTimer) clearInterval(slideshowTimer);
+        slideshowTimer = setInterval(() => {
+            slideshowIndex = (slideshowIndex + 1) % refImages.length;
+            const slideshow = document.getElementById('referenceSlideshow');
+            if (slideshow) {
+                const images = slideshow.querySelectorAll('img');
+                images.forEach((img, idx) => {
+                    img.classList.toggle('active', idx === slideshowIndex);
+                });
+            }
+        }, 8000);
+    }
+
+    function showHouse() {
+        // 生成房屋模块HTML
+        contentDiv.innerHTML = `
+            <div class="module house-module">
+                <div class="courtyard-tabs">
+                    <button class="courtyard-tab" data-courtyard="first">一进</button>
+                    <button class="courtyard-tab" data-courtyard="second">二进</button>
+                    <button class="courtyard-tab" data-courtyard="third">三进</button>
+                </div>
+                <div class="house-layout">
+                    <div class="building-list" id="buildingList">
+                    </div>
+                    <div class="viewport-container">
+                        <div class="viewport" id="viewport">
+                            <img id="courtyard-img" src="${courtyardImgSrc}" alt="四合院整体图">
+                        </div>
+                        <button id="backBtn" class="back-btn" style="display: none;">← 返回总览</button>
+                    </div>
+                    <div class="building-detail" id="buildingDetail">
+                        <h3 id="detailTitle">请选择建筑</h3>
+                        <div class="detail-text" id="detailText">
+                            <p>点击左侧建筑按钮查看详细介绍</p>
+                        </div>
+                        <div class="detail-image" id="detailImage"></div>
+                    </div>
+                </div>
+            </div>
+        `;
+
+        const img = document.getElementById('courtyard-img');
+        const viewport = document.getElementById('viewport');
+        const buildingListDiv = document.getElementById('buildingList');
+        const detailTitle = document.getElementById('detailTitle');
+        const detailText = document.getElementById('detailText');
+        const detailImage = document.getElementById('detailImage');
+        const backBtn = document.getElementById('backBtn');
+        const tabs = document.querySelectorAll('.courtyard-tab');
+        let currentDots = [];
+
+        // 移除当前进的所有圆点
+        function removeAllDots() {
+            currentDots.forEach(dot => dot.remove());
+            currentDots = [];
+        }
+
+        // 根据当前进添加对应的粉色圆点（从坐标读取）
+        function addDotsForCourtyard(courtyardKey) {
+            removeAllDots();
+            const buildingsIn = buildingsByCourtyard[courtyardKey] || [];
+            const positions = newHouseDotPositions[courtyardKey] || {};
+            buildingsIn.forEach(b => {
+                const dot = document.createElement('div');
+                dot.className = 'dot';
+                dot.dataset.buildingName = b.name;
+                const label = document.createElement('span');
+                label.className = 'dot-label';
+                label.textContent = b.name;
+                dot.appendChild(label);
+                const pos = positions[b.name];
+                if (pos) {
+                    const rect = img.getBoundingClientRect();
+                    const viewportPos = originalToViewport(pos[0], pos[1], rect.width, rect.height, img.naturalWidth, img.naturalHeight);
+                    dot.style.left = viewportPos.x + 'px';
+                    dot.style.top = viewportPos.y + 'px';
+                } else {
+                    dot.style.left = '50%';
+                    dot.style.top = '50%';
+                }
+                // 圆点点击：模拟点击对应的建筑按钮
+                dot.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const targetBtn = Array.from(document.querySelectorAll('.building-item')).find(btn => btn.dataset.buildingName === b.name);
+                    if (targetBtn) targetBtn.click();
+                });
+                viewport.appendChild(dot);
+                currentDots.push(dot);
+            });
+        }
+
+        // 更新左侧建筑按钮列表
+        function updateBuildingList(courtyardKey) {
+            const region = regions[courtyardKey];
+            const buildingsInCourtyard = buildingsByCourtyard[courtyardKey] || [];
+
+            // 轮播图HTML（三张参考小图）
+            let slideshowHtml = `
+                <div class="reference-slideshow" id="referenceSlideshow">
+                    <img src="${firstRefSrc}" class="active" alt="参考图">
+                    <img src="${secondRefSrc}" alt="参考图">
+                    <img src="${thirdRefSrc}" alt="参考图">
+                </div>
+            `;
+
+            // 如果当前选中的是整体介绍，则只显示整体介绍按钮
+            if (currentBuilding && currentBuilding.name === '四合院整体介绍') {
+                buildingListDiv.innerHTML = slideshowHtml + `
+                    <button class="building-item active" data-building-name="整体介绍">四合院整体介绍</button>
+                `;
+                const btn = buildingListDiv.querySelector('.building-item');
+                if (btn) btn.style.animationDelay = '0s';
+            } else {
+                let listHtml = slideshowHtml + `<h3>${region.name}建筑</h3>`;
+                if (buildingsInCourtyard.length === 0) {
+                    listHtml += '<p style="padding:0.5rem; color:#888;">暂无建筑介绍</p>';
+                } else {
+                    buildingsInCourtyard.forEach((b, index) => {
+                        const activeClass = (currentBuilding && currentBuilding.name === b.name) ? 'active' : '';
+                        listHtml += `<button class="building-item ${activeClass}" data-building-name="${b.name}" style="animation-delay: ${index * 0.1}s;">${b.name}</button>`;
+                    });
+                }
+                buildingListDiv.innerHTML = listHtml;
+            }
+
+            // 如果轮播尚未启动，则启动（独立计时器）
+            if (!slideshowTimer) {
+                startSlideshow();
+            }
+        }
+
+        // 为所有建筑按钮绑定点击事件
+        function bindBuildingButtons() {
+            document.querySelectorAll('.building-item').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const buildingName = btn.dataset.buildingName;
+                    let building;
+                    if (buildingName === '整体介绍') {
+                        building = overviewBuilding;
+                    } else {
+                        building = buildings.find(b => b.name === buildingName);
+                    }
+                    if (!building) return;
+
+                    // 如果点击的是整体介绍，切换到整体图并移除圆点
+                    if (building.name === '四合院整体介绍') {
+                        tabs.forEach(tab => tab.classList.remove('active'));
+                        currentBuilding = building;
+                        changeImageSmooth(img, courtyardImgSrc, () => {
+                            updateBuildingList(currentCourtyard);
+                            bindBuildingButtons();
+                            displayBuilding(building);
+                            removeAllDots();
+                        });
+                        return;
+                    }
+
+                    // 检查当前进是否已包含该建筑
+                    const currentBuildings = buildingsByCourtyard[currentCourtyard] || [];
+                    const isInCurrent = currentBuildings.some(b => b.name === building.name);
+
+                    if (!isInCurrent) {
+                        // 建筑不在当前进，需要切换到它所属的进
+                        currentCourtyard = building.courtyard;
+                        let newSrc;
+                        if (currentCourtyard === 'first') newSrc = firstNewSrc;
+                        else if (currentCourtyard === 'second') newSrc = secondNewSrc;
+                        else if (currentCourtyard === 'third') newSrc = thirdNewSrc;
+                        changeImageSmooth(img, newSrc, () => {
+                            tabs.forEach(tab => {
+                                if (tab.dataset.courtyard === currentCourtyard) {
+                                    tab.classList.add('active');
+                                } else {
+                                    tab.classList.remove('active');
+                                }
+                            });
+                            updateBuildingList(currentCourtyard);
+                            bindBuildingButtons();
+                            addDotsForCourtyard(currentCourtyard);
+                            // 激活该建筑按钮并显示介绍
+                            setTimeout(() => {
+                                const newBtn = Array.from(document.querySelectorAll('.building-item')).find(b => b.dataset.buildingName === building.name);
+                                if (newBtn) {
+                                    document.querySelectorAll('.building-item').forEach(b => b.classList.remove('active'));
+                                    newBtn.classList.add('active');
+                                }
+                                displayBuilding(building);
+                            }, 0);
+                        });
+                    } else {
+                        // 建筑在当前进，直接激活
+                        document.querySelectorAll('.building-item').forEach(b => b.classList.remove('active'));
+                        btn.classList.add('active');
+                        displayBuilding(building);
+                    }
+                });
+            });
+        }
+
+        // 初始化：显示整体图，整体介绍按钮激活
+        currentBuilding = overviewBuilding;
+        currentCourtyard = 'first';
+        img.src = courtyardImgSrc;
+        tabs.forEach(tab => tab.classList.remove('active'));
+        updateBuildingList('first');
+        bindBuildingButtons();
+        displayBuilding(overviewBuilding);
+        removeAllDots();
+
+        // 点击选项卡切换进
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                currentBuilding = null;
+                currentCourtyard = tab.dataset.courtyard;
+                let newSrc;
+                if (currentCourtyard === 'first') newSrc = firstNewSrc;
+                else if (currentCourtyard === 'second') newSrc = secondNewSrc;
+                else if (currentCourtyard === 'third') newSrc = thirdNewSrc;
+                changeImageSmooth(img, newSrc, () => {
+                    tabs.forEach(t => {
+                        if (t.dataset.courtyard === currentCourtyard) {
+                            t.classList.add('active');
+                        } else {
+                            t.classList.remove('active');
+                        }
+                    });
+                    updateBuildingList(currentCourtyard);
+                    bindBuildingButtons();
+                    detailTitle.textContent = '请选择建筑';
+                    detailText.innerHTML = '<p>点击左侧建筑按钮查看详细介绍</p>';
+                    detailImage.innerHTML = '';
+                    detailImage.classList.remove('show');
+                    backBtn.style.display = 'inline-block';
+                    addDotsForCourtyard(currentCourtyard);
+                });
+            });
+        });
+
+        // 返回总览按钮
+        backBtn.addEventListener('click', () => {
+            currentBuilding = overviewBuilding;
+            currentCourtyard = 'first';
+            changeImageSmooth(img, courtyardImgSrc, () => {
+                tabs.forEach(tab => tab.classList.remove('active'));
+                updateBuildingList('first');
+                bindBuildingButtons();
+                displayBuilding(overviewBuilding);
+                removeAllDots();
+            });
+        });
+    }
+
+    // ==================== C12: 设置功能 ====================
+    const settingsBtn = document.getElementById('settingsBtn');
+    const settingsPanel = document.getElementById('settingsPanel');
+    const careSwitch = document.getElementById('careModeSwitch');
+    const backToCoverBtn = document.getElementById('backToCoverBtn');
+    const voiceSlider = document.getElementById('voiceVolume');
+
+    settingsBtn.addEventListener('click', () => {
+        settingsPanel.classList.toggle('show');
+    });
+
+    // 点击其他地方关闭设置面板
+    document.addEventListener('click', (e) => {
+        if (!settingsBtn.contains(e.target) && !settingsPanel.contains(e.target)) {
+            settingsPanel.classList.remove('show');
+        }
+    });
+
+    // 关怀模式开关
+    function setCareMode(enabled) {
+        if (enabled) {
+            document.body.classList.add('care-mode');
+        } else {
+            document.body.classList.remove('care-mode');
+        }
+        localStorage.setItem('careMode', enabled ? '1' : '0');
+    }
+
+    careSwitch.addEventListener('change', () => {
+        setCareMode(careSwitch.checked);
+    });
+
+    // 从本地存储读取上次的关怀模式状态
+    const saved = localStorage.getItem('careMode');
+    if (saved === '1') {
+        careSwitch.checked = true;
+        document.body.classList.add('care-mode');
+    }
+
+    // 回到开头按钮（显示封面）
+    backToCoverBtn.addEventListener('click', () => {
+        cover.style.display = 'flex';
+        main.classList.remove('visible');
+        settingsPanel.classList.remove('show');
+    });
+
+    // 语音音量滑块
+    voiceSlider.addEventListener('input', (e) => {
+        voiceVolume = parseInt(e.target.value);
+        if (currentSpeakingText) {
+            // 如果正在朗读，用新音量重新朗读当前文字
+            window.speechSynthesis.cancel();
+            const text = currentSpeakingText;
+            currentSpeakingText = null;
+            speakText(text);
+        }
+    });
+
+    voiceSlider.value = voiceVolume;
+</script>
+</body>
